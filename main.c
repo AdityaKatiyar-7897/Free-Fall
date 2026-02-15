@@ -35,11 +35,22 @@ int main() {
     int running = 1;
     SDL_Event event;
 
+    int ball_x = 400;
+    int ball_y = 120;
+    int radius = 40;
+    int speed = 1;
+
     while (running) {
 
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT)
                 running = 0;
+        }
+
+        ball_y +=speed;
+
+        if(ball_y + radius >= 600){
+        	ball_y = 600 - radius;
         }
 
        
@@ -48,11 +59,13 @@ int main() {
 
         
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+        draw_circle(renderer, ball_x, ball_y, radius);
 
         
-        draw_circle(renderer, 400, 120, 40);
+       
 
         SDL_RenderPresent(renderer);
+        SDL_Delay(16);
     }
 
     SDL_DestroyRenderer(renderer);
